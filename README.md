@@ -1,10 +1,10 @@
 # Paradise Nursery — tienda de plantas con React y Redux
 
-[![CI](https://github.com/MaggiePeru/e-plantshopping/actions/workflows/ci.yml/badge.svg)](https://github.com/MaggiePeru/e-plantshopping/actions)
+[![CI](https://github.com/MaggiePeru/e-plantShopping/actions/workflows/ci.yml/badge.svg)](https://github.com/MaggiePeru/e-plantShopping/actions)
 ![React](https://img.shields.io/badge/React-18-61dafb)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2-764abc)
 
-**Demo:** https://maggieperu.github.io/e-plantshopping/ *(disponible cuando GitHub Pages esté activado)*
+**Demo:** https://maggieperu.github.io/e-plantShopping/ 
 
 Tienda en línea de plantas de interior: catálogo por categorías, carrito con cantidades y subtotales, y contador de productos en la barra de navegación. Proyecto del curso de **React** de IBM (Coursera). El estado global del carrito se maneja con **Redux Toolkit**.
 
