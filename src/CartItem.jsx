@@ -1,22 +1,12 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { useSelector, useDispatch } from 'react-redux';
-import { removeItem, updateQuantity } from './CartSlice';
+import { removeItem, updateQuantity, selectCartItems, selectTotalAmount, parseCost } from './CartSlice';
 import './CartItem.css';
 
 const CartItem = ({ onContinueShopping }) => {
-  const cart = useSelector(state => state.cart.items);
+  const cart = useSelector(selectCartItems);
+  const totalAmount = useSelector(selectTotalAmount);
   const dispatch = useDispatch();
-
-  // 1. Calcular el costo total general de todos los artículos en el carrito
-  const calculateTotalAmount = () => {
-    let total = 0;
-    cart.forEach(item => {
-      // Se elimina el símbolo '$' con substring(1) antes de convertir a flotante
-      const itemCost = parseFloat(item.cost.substring(1));
-      total += itemCost * item.quantity;
-    });
-    return total;
-  };
 
   // Manejador para el botón "Continue Shopping"
   const handleContinueShopping = (e) => {
@@ -26,8 +16,8 @@ const CartItem = ({ onContinueShopping }) => {
   };
 
   // Manejador para el botón "Checkout"
-  const handleCheckoutShopping = (e) => {
-    alert('Functionality to be added for future reference');
+  const handleCheckoutShopping = () => {
+    alert('El pago estará disponible próximamente (demo sin pasarela de pago).');
   };
 
   // 2. Incrementar la cantidad de un artículo en +1
@@ -50,15 +40,12 @@ const CartItem = ({ onContinueShopping }) => {
     dispatch(removeItem(item.name));
   };
 
-  // 5. Calcular el subtotal por tipo de planta (Costo unitario * Cantidad)
-  const calculateTotalCost = (item) => {
-    const itemCost = parseFloat(item.cost.substring(1));
-    return itemCost * item.quantity;
-  };
+  // Subtotal por planta (costo unitario x cantidad)
+  const calculateTotalCost = (item) => parseCost(item.cost) * item.quantity;
 
   return (
     <div className="cart-container">
-      <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount()}</h2>
+      <h2 style={{ color: 'black' }}>Total Cart Amount: ${totalAmount.toFixed(2)}</h2>
       <div>
         {cart.map(item => (
           <div className="cart-item" key={item.name}>
@@ -81,7 +68,7 @@ const CartItem = ({ onContinueShopping }) => {
                   +
                 </button>
               </div>
-              <div className="cart-item-total">Subtotal: ${calculateTotalCost(item)}</div>
+              <div className="cart-item-total">Subtotal: ${calculateTotalCost(item).toFixed(2)}</div>
               <button className="cart-item-delete" onClick={() => handleRemove(item)}>Delete</button>
             </div>
           </div>
@@ -92,7 +79,7 @@ const CartItem = ({ onContinueShopping }) => {
           Continue Shopping
         </button>
         <br />
-        <button className="get-started-button1" onClick={(e) => handleCheckoutShopping(e)}>
+        <button className="get-started-button1" onClick={handleCheckoutShopping}>
           Checkout
         </button>
       </div>
@@ -100,6 +87,8 @@ const CartItem = ({ onContinueShopping }) => {
   );
 };
 
+CartItem.propTypes = {
+  onContinueShopping: PropTypes.func,
+};
+
 export default CartItem;
-
-

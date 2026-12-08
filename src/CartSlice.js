@@ -1,10 +1,12 @@
-
 import { createSlice } from '@reduxjs/toolkit';
+
+// "$15" -> 15
+export const parseCost = (cost) => parseFloat(String(cost).replace(/[^0-9.]/g, '')) || 0;
 
 export const CartSlice = createSlice({
   name: 'cart',
   initialState: {
-    items: [], 
+    items: [],
   },
   reducers: {
     addItem: (state, action) => {
@@ -22,7 +24,10 @@ export const CartSlice = createSlice({
     updateQuantity: (state, action) => {
       const { name, quantity } = action.payload;
       const itemToUpdate = state.items.find(item => item.name === name);
-      if (itemToUpdate) {
+      if (!itemToUpdate) return;
+      if (quantity <= 0) {
+        state.items = state.items.filter(item => item.name !== name);
+      } else {
         itemToUpdate.quantity = quantity;
       }
     },
@@ -30,4 +35,12 @@ export const CartSlice = createSlice({
 });
 
 export const { addItem, removeItem, updateQuantity } = CartSlice.actions;
+
+// Selectores
+export const selectCartItems = (state) => state.cart.items;
+export const selectTotalQuantity = (state) =>
+  state.cart.items.reduce((total, item) => total + item.quantity, 0);
+export const selectTotalAmount = (state) =>
+  state.cart.items.reduce((total, item) => total + parseCost(item.cost) * item.quantity, 0);
+
 export default CartSlice.reducer;
